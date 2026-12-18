@@ -3,8 +3,6 @@
 # those capabilities when it later fires.
 
 (semantic/register-provider "ocaml" "treesitter")
-(semantic/register-provider "ocaml" "lsp")
-
 # ── Fallback highlighting ────────────────────────────────────────────────────
 
 (syntax/define-rules "ocaml"
@@ -29,8 +27,6 @@
             (option/set-local "indent-width" width))})
 
 # ── Formatting ───────────────────────────────────────────────────────────────
-
-(formatter/register "ocaml" {:command "ocamlformat" :args @["--name" "buffer.ml" "-"]})
 
 # ── OCaml IDE commands (.ml ↔ .mli switch + doctor) ──────────────────────────
 
@@ -67,3 +63,5 @@
 (keymap/set "g t" "lsp-type-definition" :ocaml-mode)
 (keymap/set "space c h" "ocaml-switch-ml-mli" :ocaml-mode)
 (keymap/set "space c p" "ocaml-dune-promote" :ocaml-mode)
+
+(dofile (string (dyn :magma/plugin-dir) "/intel.janet"))

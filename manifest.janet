@@ -8,7 +8,6 @@
    :entry "main.janet"
    :languages ["ocaml"]
    :extensions {"ocaml" ["ml" "mli"]}
-   :lsp {"ocaml" {:markers ["dune-project" "dune-workspace"] :single-file true}}
    :toolchain {:id "ocaml.dune"
                :language "ocaml"
                :detect ["dune-project"]
